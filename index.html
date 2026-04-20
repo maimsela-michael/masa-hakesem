@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מסע הקסם | גלי את התכנית המושלמת לקייטנה שלך</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-dark: #0d4f4f;
+      --teal: #1b7b7b;
+      --teal-light: #2a9d8f;
+      --teal-pale: #e8f5f5;
+      --ani-color: #e07b35;
+      --ani-pale: #fff3e8;
+      --anachanu-color: #1b7b7b;
+      --anachanu-pale: #e8f5f5;
+      --olam-color: #4a7c59;
+      --olam-pale: #eaf3ec;
+      --text-dark: #0e2e2e;
+      --text-mid: #4a7070;
+      --text-light: #8aabab;
+      --border: #d0e8e8;
+      --bg: #f5f9f9;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Assistant', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      direction: rtl;
+      line-height: 1.5;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-light) 100%);
+      color: white;
+      padding: 28px 24px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 0l2 8-8-2 6 6-6 6 8-2-2 8 6-6 6 6-2-8 8 2-6-6 6-6-8 2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .header-inner { position: relative; max-width: 640px; margin: 0 auto; }
+    .brand-tag {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .header-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 4px;
+    }
+    .header-stars {
+      font-size: 1.1rem;
+      letter-spacing: 10px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 12px;
+    }
+
+    /* ===== PROGRESS ===== */
+    .progress-bar-wrap {
+      background: white;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(27,123,123,0.06);
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      border-radius: 3px;
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .progress-label {
+      font-size: 13px;
+      color: var(--text-light);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* ===== STEPS ===== */
+    .step { display: none; }
+    .step.active {
+      display: block;
+      animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .step-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* ===== OPTION CARDS ===== */
+    .question-block { margin-bottom: 30px; }
+    .question-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .hint-text {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .options-grid-2 { grid-template-columns: 1fr; } }
+
+    .opt {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      user-select: none;
+    }
+    .opt:hover { border-color: var(--teal); background: var(--teal-pale); }
+    .opt.selected {
+      border-color: var(--teal);
+      background: var(--teal-pale);
+      box-shadow: 0 2px 12px rgba(27,123,123,0.14);
+    }
+    .opt-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; }
+    .opt-body { flex: 1; }
+    .opt-title { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); }
+    .opt-sub { font-size: 0.8rem; color: var(--text-mid); margin-top: 2px; line-height: 1.4; }
+    .opt-check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s;
+      font-size: 12px; color: white;
+    }
+    .opt.selected .opt-check {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .opt.selected .opt-check::after { content: '✓'; }
+
+    /* ===== NAVIGATION ===== */
+    .nav { display: flex; gap: 10px; margin-top: 36px; }
+    .btn {
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-next {
+      flex: 1;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white;
+      box-shadow: 0 4px 16px rgba(27,123,123,0.28);
+    }
+    .btn-next:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(27,123,123,0.38);
+    }
+    .btn-next:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-back {
+      background: white;
+      color: var(--teal);
+      border: 2px solid var(--border);
+    }
+    .btn-back:hover { border-color: var(--teal); background: var(--teal-pale); }
+
+    /* ===== WELCOME STEP ===== */
+    .welcome-center { text-align: center; padding: 12px 0; }
+    .welcome-emoji { font-size: 4.5rem; margin-bottom: 16px; display: block; }
+    .welcome-steps-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 28px 0;
+      flex-wrap: wrap;
+    }
+    .ws-item { text-align: center; width: 80px; }
+    .ws-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .ws-label { font-size: 0.78rem; color: var(--text-mid); line-height: 1.3; }
+    .ws-arrow { color: var(--teal-light); font-size: 1.5rem; align-self: center; padding-bottom: 18px; }
+
+    /* ===== RESULTS ===== */
+    .results-top { text-align: center; margin-bottom: 32px; }
+    .results-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white;
+      padding: 7px 20px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .results-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .results-subtitle {
+      font-size: 0.97rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* DIMENSION BARS */
+    .card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dim-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .dim-name {
+      width: 130px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      color: var(--text-dark);
+    }
+    .dim-track {
+      flex: 1;
+      height: 22px;
+      background: #f0f5f5;
+      border-radius: 11px;
+      overflow: hidden;
+    }
+    .dim-fill {
+      height: 100%;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      padding-right: 10px;
+      font-size: 11px;
+      color: white;
+      font-weight: 700;
+      min-width: 40px;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .fill-ani { background: linear-gradient(90deg, #e07b35, #f4a261); }
+    .fill-anachanu { background: linear-gradient(90deg, #1b7b7b, #2a9d8f); }
+    .fill-olam { background: linear-gradient(90deg, #4a7c59, #6ab04c); }
+
+    /* WORKSHOP CARDS */
+    .ws-card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .ws-card:hover { transform: translateY(-2px); box-shadow: 0 4px 18px rgba(27,123,123,0.1); }
+    .ws-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .num-ani { background: linear-gradient(135deg, #e07b35, #f4a261); }
+    .num-anachanu { background: linear-gradient(135deg, #1b7b7b, #2a9d8f); }
+    .num-olam { background: linear-gradient(135deg, #4a7c59, #6ab04c); }
+
+    .ws-info { flex: 1; }
+    .ws-name { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .ws-desc { font-size: 0.86rem; color: var(--text-mid); line-height: 1.5; margin-bottom: 8px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .tag-ani { background: var(--ani-pale); color: #c05a1a; }
+    .tag-anachanu { background: var(--anachanu-pale); color: var(--teal); }
+    .tag-olam { background: var(--olam-pale); color: #3a6b49; }
+    .tag-week { background: #f0f0f8; color: #5050a0; }
+    .tag-recommended { background: #fff8e0; color: #9a7a00; }
+
+    /* PACKAGE BOX */
+    .package-box {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal) 70%, var(--teal-light));
+      color: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .pkg-stars { font-size: 1.4rem; letter-spacing: 12px; opacity: 0.5; margin-bottom: 10px; }
+    .pkg-name { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+    .pkg-sub { font-size: 0.92rem; color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 20px; }
+    .pkg-includes {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: right;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .pkg-item { font-size: 0.9rem; display: flex; align-items: flex-start; gap: 10px; }
+    .pkg-item-check { color: #7fffd4; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    .btn-cta {
+      display: block;
+      width: 100%;
+      background: white;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 32px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: all 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.28); }
+    .contact-line { font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+
+    .btn-restart {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .btn-restart:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+
+    /* SUMMARY BOX */
+    .summary-box {
+      background: #fffbf0;
+      border: 1px solid #f0d080;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .summary-box-title { font-size: 0.9rem; font-weight: 700; color: #9a7a00; margin-bottom: 10px; }
+    .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .summary-pill {
+      background: #fff3cc;
+      color: #7a5a00;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* TOOLTIP */
+    .triangle-visual {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .tri {
+      width: 0; height: 0;
+      border-left: 60px solid transparent;
+      border-right: 60px solid transparent;
+      border-bottom: 104px solid var(--teal);
+      position: relative;
+      opacity: 0.15;
+      margin: 0 8px;
+    }
+
+    /* MOBILE TWEAKS */
+    @media (max-width: 500px) {
+      .main { padding: 24px 16px 60px; }
+      .header { padding: 20px 16px 18px; }
+      .dim-name { width: 100px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand-tag">מים וסלע | חינוך רגשי-חברתי</div>
+    <h1>מסע הקסם ✦</h1>
+    <p class="header-sub">גלי את התכנית הנכונה לקייטנה שלך</p>
+    <div class="header-stars">✦ ✧ ✦ ✧ ✦</div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-label" id="progressLabel"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== STEP 0: WELCOME ===== -->
+  <div class="step active" id="step0">
+    <div class="welcome-center">
+      <span class="welcome-emoji">🧭</span>
+      <div class="step-title">הכלי שיעזור לך לבנות קייטנה שהילדים לא ישכחו</div>
+      <p class="step-desc" style="max-width:480px; margin: 0 auto 24px;">
+        ענה על ארבע שאלות קצרות על הקהל שלך, האתגרים והמטרות —
+        ותקבל המלצה אישית לתכנית סדנאות ממודל <strong>מסע הקסם</strong>.
+      </p>
+      <div class="welcome-steps-row">
+        <div class="ws-item"><div class="ws-icon">👥</div><div class="ws-label">הקהל שלך</div></div>
+        <div class="ws-arrow">›</div>
+        <div class="ws-item"><div class="ws-icon">💥</div><div class="ws-label">האתגר</div></div>
+        <div class="ws-arrow">›</div>
+        <div class="ws-item"><div class="ws-icon">🎯</div><div class="ws-label">המטרות</div></div>
+        <div class="ws-arrow">›</div>
+        <div class="ws-item"><div class="ws-icon">✨</div><div class="ws-label">התכנית שלך</div></div>
+      </div>
+      <button class="btn btn-next" onclick="startWizard()" style="max-width:260px; margin:0 auto">
+        בואו נתחיל את המסע ›
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 1: CONTEXT ===== -->
+  <div class="step" id="step1">
+    <div class="step-eyebrow">שאלה 1 מתוך 4</div>
+    <div class="step-title">ספר לי על הקייטנה שלך</div>
+    <p class="step-desc">כדי שאוכל להמליץ על התכנית הנכונה, אני צריך להבין את ההקשר.</p>
+
+    <div class="question-block">
+      <div class="question-title">מה סוג הפעילות?</div>
+      <div class="options-list" id="q1a">
+        <div class="opt" onclick="selectOpt('q1a', this, 'qiyatna')" data-val="qiyatna">
+          <div class="opt-icon">🏕️</div>
+          <div class="opt-body">
+            <div class="opt-title">קייטנה עירונית / מועדון קיץ</div>
+            <div class="opt-sub">מסגרת קיץ מלאה של שבוע ומעלה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q1a', this, 'school')" data-val="school">
+          <div class="opt-icon">🏫</div>
+          <div class="opt-body">
+            <div class="opt-title">תכנית קיץ בבית ספר / כיתה</div>
+            <div class="opt-sub">ימי קיץ במסגרת החינוכית</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q1a', this, 'community')" data-val="community">
+          <div class="opt-icon">🌳</div>
+          <div class="opt-body">
+            <div class="opt-title">פעילות קהילתית / מועדון ילדים</div>
+            <div class="opt-sub">מסגרת אחר-הצהריים או קהילתית</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">כמה זמן יש לכם?</div>
+      <div class="options-list" id="q1b">
+        <div class="opt" onclick="selectOpt('q1b', this, 'day')" data-val="day">
+          <div class="opt-icon">☀️</div>
+          <div class="opt-body">
+            <div class="opt-title">יום אחד עד שלושה</div>
+            <div class="opt-sub">טעימה — 1 עד 3 סדנאות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q1b', this, 'week')" data-val="week">
+          <div class="opt-icon">📅</div>
+          <div class="opt-body">
+            <div class="opt-title">שבוע אחד</div>
+            <div class="opt-sub">מסלול ממוקד — 3 עד 4 סדנאות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q1b', this, 'twoweeks')" data-val="twoweeks">
+          <div class="opt-icon">🗓️</div>
+          <div class="opt-body">
+            <div class="opt-title">שבועיים</div>
+            <div class="opt-sub">מסלול מעורב — 6 סדנאות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q1b', this, 'full')" data-val="full">
+          <div class="opt-icon">🌟</div>
+          <div class="opt-body">
+            <div class="opt-title">חודש ומעלה (קיץ שלם)</div>
+            <div class="opt-sub">התכנית המלאה — 9 סדנאות + משחק מתפתח</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-next" id="next1" onclick="goNext(1)" disabled>הבא ›</button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 2: KIDS ===== -->
+  <div class="step" id="step2">
+    <div class="step-eyebrow">שאלה 2 מתוך 4</div>
+    <div class="step-title">מי הילדים שלך?</div>
+    <p class="step-desc">המודל מותאם לגילאים 4–12. קבלי תכנית שמדברת בגובה הנפש שלהם.</p>
+
+    <div class="question-block">
+      <div class="question-title">גיל הילדים</div>
+      <div class="options-grid-2" id="q2a">
+        <div class="opt" onclick="selectOpt('q2a', this, 'young')" data-val="young">
+          <div class="opt-icon">🐣</div>
+          <div class="opt-body">
+            <div class="opt-title">גיל גן — כיתה א</div>
+            <div class="opt-sub">5–7 שנים</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2a', this, 'mid')" data-val="mid">
+          <div class="opt-icon">🌱</div>
+          <div class="opt-body">
+            <div class="opt-title">כיתות ב–ד</div>
+            <div class="opt-sub">7–10 שנים</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2a', this, 'older')" data-val="older">
+          <div class="opt-icon">🌿</div>
+          <div class="opt-body">
+            <div class="opt-title">כיתות ה–ז</div>
+            <div class="opt-sub">10–13 שנים</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2a', this, 'mixed')" data-val="mixed">
+          <div class="opt-icon">🌈</div>
+          <div class="opt-body">
+            <div class="opt-title">מגוון גילאים</div>
+            <div class="opt-sub">קבוצות שונות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">כמה קבוצות / כיתות?</div>
+      <div class="options-grid-2" id="q2b">
+        <div class="opt" onclick="selectOpt('q2b', this, 'small')" data-val="small">
+          <div class="opt-icon">🔹</div>
+          <div class="opt-body">
+            <div class="opt-title">עד 5 קבוצות</div>
+            <div class="opt-sub">כ-20–25 קבוצות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2b', this, 'medium')" data-val="medium">
+          <div class="opt-icon">🔷</div>
+          <div class="opt-body">
+            <div class="opt-title">6–15 קבוצות</div>
+            <div class="opt-sub">קייטנה בינונית</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2b', this, 'large')" data-val="large">
+          <div class="opt-icon">🔶</div>
+          <div class="opt-body">
+            <div class="opt-title">16–30 קבוצות</div>
+            <div class="opt-sub">קייטנה גדולה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q2b', this, 'xlarge')" data-val="xlarge">
+          <div class="opt-icon">🌐</div>
+          <div class="opt-body">
+            <div class="opt-title">מעל 30 קבוצות</div>
+            <div class="opt-sub">קייטנה עירונית גדולה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-back" onclick="goBack(2)">‹ חזור</button>
+      <button class="btn btn-next" id="next2" onclick="goNext(2)" disabled>הבא ›</button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 3: CHALLENGE ===== -->
+  <div class="step" id="step3">
+    <div class="step-eyebrow">שאלה 3 מתוך 4</div>
+    <div class="step-title">מה האתגר הגדול ביותר שאתה רואה?</div>
+    <p class="step-desc">אל תחשב — תהיה כן. האמת הזאת תעזור לבנות תכנית שבאמת נוגעת.</p>
+
+    <div class="question-block">
+      <div class="options-list" id="q3">
+        <div class="opt" onclick="selectOpt('q3', this, 'insecurity')" data-val="insecurity">
+          <div class="opt-icon">😰</div>
+          <div class="opt-body">
+            <div class="opt-title">חוסר ביטחון עצמי ותחושת שייכות</div>
+            <div class="opt-sub">ילדים שמתקשים להאמין בעצמם, שמתבודדים או שמרגישים "לא בסדר"</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q3', this, 'social')" data-val="social">
+          <div class="opt-icon">😤</div>
+          <div class="opt-body">
+            <div class="opt-title">מתחים חברתיים ואלימות</div>
+            <div class="opt-sub">קבוצות שמתקשות לשתף פעולה, עוינות, בריונות, שפת גוף סגורה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q3', this, 'trauma')" data-val="trauma">
+          <div class="opt-icon">🌫️</div>
+          <div class="opt-body">
+            <div class="opt-title">עייפות רגשית וסגירות אחרי תקופה קשה</div>
+            <div class="opt-sub">ילדים שחוו מלחמה, חרדה, אובדן — ושצריכים רוח ורגיעה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q3', this, 'nature')" data-val="nature">
+          <div class="opt-icon">📱</div>
+          <div class="opt-body">
+            <div class="opt-title">ניתוק מהטבע ומהסביבה</div>
+            <div class="opt-sub">ילדים "ממוסכים" שמאבדים את הקשר לגוף, לשקט, לעולם</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q3', this, 'motivation')" data-val="motivation">
+          <div class="opt-icon">😴</div>
+          <div class="opt-body">
+            <div class="opt-title">שעמום וחוסר מוטיבציה</div>
+            <div class="opt-sub">ילדים שכל דבר "משעמם אותם", שצריכים ניצוץ של התרגשות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectOpt('q3', this, 'focus')" data-val="focus">
+          <div class="opt-icon">🌀</div>
+          <div class="opt-body">
+            <div class="opt-title">קשיי ריכוז ונוכחות</div>
+            <div class="opt-sub">ילדים שמתקשים להיות "פה", שהגוף בחדר אבל הראש בכל מקום אחר</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-back" onclick="goBack(3)">‹ חזור</button>
+      <button class="btn btn-next" id="next3" onclick="goNext(3)" disabled>הבא ›</button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 4: GOALS ===== -->
+  <div class="step" id="step4">
+    <div class="step-eyebrow">שאלה 4 מתוך 4</div>
+    <div class="step-title">מה הכי חשוב לך שהילדים יחוו?</div>
+    <p class="step-desc hint-text">בחר עד שתיים. בשתי בחירות — אני יכול לדייק הרבה יותר.</p>
+
+    <div class="question-block">
+      <div class="options-grid-2" id="q4">
+        <div class="opt" onclick="selectMulti('q4', this, 'self', 2)" data-val="self">
+          <div class="opt-icon">🌟</div>
+          <div class="opt-body">
+            <div class="opt-title">לגלות את עצמם</div>
+            <div class="opt-sub">להאמין בעצמם, לדעת מי הם</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectMulti('q4', this, 'belong', 2)" data-val="belong">
+          <div class="opt-icon">🤝</div>
+          <div class="opt-body">
+            <div class="opt-title">שייכות וחברות אמיתית</div>
+            <div class="opt-sub">לחוש חלק מקהילה, להיות "שייך"</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectMulti('q4', this, 'nature_goal', 2)" data-val="nature_goal">
+          <div class="opt-icon">🌿</div>
+          <div class="opt-body">
+            <div class="opt-title">חיבור לטבע ולעולם</div>
+            <div class="opt-sub">לחזור לאיטיות, לשקט, לסביבה</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectMulti('q4', this, 'tools', 2)" data-val="tools">
+          <div class="opt-icon">🧘</div>
+          <div class="opt-body">
+            <div class="opt-title">כלים לוויסות רגשי</div>
+            <div class="opt-sub">לנשום, להרגיש, לנהל רגשות</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectMulti('q4', this, 'create', 2)" data-val="create">
+          <div class="opt-icon">🎨</div>
+          <div class="opt-body">
+            <div class="opt-title">יצירה וביטוי עצמי</div>
+            <div class="opt-sub">לצור, לבטא, להפתיע את עצמם</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt" onclick="selectMulti('q4', this, 'joy', 2)" data-val="joy">
+          <div class="opt-icon">😄</div>
+          <div class="opt-body">
+            <div class="opt-title">שמחה ומשחק אמיתי</div>
+            <div class="opt-sub">לצחוק, להשתחרר, לחוות קיץ</div>
+          </div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-back" onclick="goBack(4)">‹ חזור</button>
+      <button class="btn btn-next" id="next4" onclick="showResults()" disabled>צור את התכנית שלי ✦</button>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS ===== -->
+  <div class="step" id="stepResults">
+    <div class="results-top">
+      <div class="results-badge">✦ תכנית אישית למסע הקסם</div>
+      <div class="results-title" id="resultsTitle">התכנית המושלמת עבורך</div>
+      <p class="results-subtitle" id="resultsSubtitle"></p>
+    </div>
+
+    <!-- SUMMARY PILLS -->
+    <div class="summary-box">
+      <div class="summary-box-title">📋 מה שסיפרת לי:</div>
+      <div class="summary-pills" id="summaryPills"></div>
+    </div>
+
+    <!-- DIMENSION BALANCE -->
+    <div class="card">
+      <div class="card-title">✦ משולש הקסם — התמהיל המומלץ עבורך</div>
+      <div id="dimBars"></div>
+      <p style="font-size:0.82rem; color:var(--text-light); margin-top:14px; line-height:1.5;">
+        כל תכנית בנויה על שלושת ממדי משולש הקסם: <strong style="color:#e07b35">אני</strong> (חיבור לעצמי),
+        <strong style="color:#1b7b7b">אנחנו</strong> (חיבור לאחר) ו<strong style="color:#4a7c59">עולם</strong> (חיבור לטבע ולעולם).
+        התמהיל המוצג הוא הכי מתאים לצרכים שתיארת.
+      </p>
+    </div>
+
+    <!-- WORKSHOP LIST -->
+    <div class="card">
+      <div class="card-title">🎯 הסדנאות המומלצות לכם</div>
+      <div id="workshopList"></div>
+    </div>
+
+    <!-- PACKAGE -->
+    <div id="packageBox"></div>
+
+    <!-- RESTART -->
+    <button class="btn-restart" onclick="restart()">← חזור להתחלה ובנה תכנית אחרת</button>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ===== DATA =====
+
+const WORKSHOPS = {
+  ani: [
+    {
+      id: 'tzvaim',
+      name: '"צבעים בדמיון"',
+      desc: 'חקירת העולם הפנימי דרך אמנות, דמיון וציור — הילדים מגלים חלקים מעצמם שלא ידעו שקיימים.',
+      dimension: 'ani',
+      week: 1,
+      theme: 'חוקרים',
+      forChallenges: ['insecurity','trauma','focus'],
+      forGoals: ['self','create','joy'],
+    },
+    {
+      id: 'neshima',
+      name: '"משחקי נשימה"',
+      desc: 'למידת טכניקות לוויסות רגשי ולנוכחות — כלים שהילדים לוקחים הביתה לכל החיים.',
+      dimension: 'ani',
+      week: 2,
+      theme: 'לומדים',
+      forChallenges: ['trauma','focus','insecurity'],
+      forGoals: ['tools','self'],
+    },
+    {
+      id: 'ani_adam',
+      name: '"אני אדם עולם"',
+      desc: 'ביטוי אישי דרך יצירה בגודל אמיתי — כל ילד יוצר את דמות עצמו ומגלה זהות ייחודית.',
+      dimension: 'ani',
+      week: 3,
+      theme: 'יוצרים',
+      forChallenges: ['insecurity','motivation'],
+      forGoals: ['self','create'],
+    },
+  ],
+  anachanu: [
+    {
+      id: 'chochmat',
+      name: '"חכמת המעגל"',
+      desc: 'גילוי כוח ההקשבה והכלה — תרגול עמוק של נוכחות, שיח ויצירת אמון בין הילדים.',
+      dimension: 'anachanu',
+      week: 1,
+      theme: 'חוקרים',
+      forChallenges: ['social','insecurity','focus'],
+      forGoals: ['belong','tools'],
+    },
+    {
+      id: 'ubuntu',
+      name: '"אובונטו"',
+      desc: 'רכישת כלים לתקשורת מקרבת — "אני אני כי אתה אתה". פעילויות שמייצרות קשרים אמיתיים.',
+      dimension: 'anachanu',
+      week: 2,
+      theme: 'לומדים',
+      forChallenges: ['social','motivation','trauma'],
+      forGoals: ['belong','tools','joy'],
+    },
+    {
+      id: 'ani_ata',
+      name: '"אני-אתה-אנחנו"',
+      desc: 'בניית פרויקטים קבוצתיים מתוך שיתוף, הקשבה ואמון — הקבוצה הופכת לצוות.',
+      dimension: 'anachanu',
+      week: 3,
+      theme: 'יוצרים',
+      forChallenges: ['social','motivation'],
+      forGoals: ['belong','create'],
+    },
+  ],
+  olam: [
+    {
+      id: 'simfoniya',
+      name: '"סימפוניית הטבע"',
+      desc: 'חקר מקצבים בטבע וביקום — חיבור חושי עמוק לסביבה, לקולות, למרחב.',
+      dimension: 'olam',
+      week: 1,
+      theme: 'חוקרים',
+      forChallenges: ['nature','focus','trauma'],
+      forGoals: ['nature_goal','joy','tools'],
+    },
+    {
+      id: 'mifgash',
+      name: '"מפגש השבט"',
+      desc: 'למידה מחכמת תרבויות שונות ומסורות עתיקות — הילדים מגלים שהעולם גדול ממה שחשבו.',
+      dimension: 'olam',
+      week: 2,
+      theme: 'לומדים',
+      forChallenges: ['nature','motivation'],
+      forGoals: ['nature_goal','belong'],
+    },
+    {
+      id: 'yetzira',
+      name: '"יצירה בצמדים"',
+      desc: 'פרויקט אמנות זוגי מחומרים מוחזרים — שיתוף פעולה, יצירתיות וחיבור לסביבה.',
+      dimension: 'olam',
+      week: 3,
+      theme: 'יוצרים',
+      forChallenges: ['nature','social','motivation'],
+      forGoals: ['create','belong','nature_goal'],
+    },
+  ]
+};
+
+const DIMENSION_LABELS = {
+  ani: 'חיבור לעצמי (אני)',
+  anachanu: 'חיבור לאחר (אנחנו)',
+  olam: 'חיבור לעולם (עולם)'
+};
+
+const PACKAGES = {
+  basic: {
+    name: 'חבילת "מסע כוכב"',
+    sub: 'הדרך הנכונה להתחיל — בנויה לקייטנות שרוצות לטעום את מסע הקסם בצורה ממוקדת ומדויקת.',
+    items: [
+      '6 סדנאות לבחירה מתוך 9',
+      'חוברת פדגוגית בסיסית לצוות',
+      'הכשרת מדריכים בסמינר יום אחד',
+      'ליווי בוואטסאפ לאורך הקייטנה',
+      'הנחה 10% לעומת הזמנה בנפרד'
+    ],
+    minWeeks: 0,
+    maxWorkshops: 6
+  },
+  full: {
+    name: 'חבילת "מסע קסום"',
+    sub: 'התכנית המלאה — קייטנה שלמה עם כל 9 הסדנאות, חוברת מורחבת, הכשרה מקיפה וליווי לאורך כל הקיץ.',
+    items: [
+      'כל 9 הסדנאות + משחק מתפתח',
+      'חוברת פדגוגית מורחבת',
+      'הכשרת מדריכים במודל המקיף',
+      'ליווי שוטף + משוב שבועי',
+      'גישה לפורום המפעילים',
+      'הנחה 15% לעומת הזמנה בנפרד'
+    ],
+    minWeeks: 2,
+    maxWorkshops: 9
+  }
+};
+
+// ===== STATE =====
+const state = {
+  q1a: null, q1b: null,
+  q2a: null, q2b: null,
+  q3: null,
+  q4: []
+};
+
+let currentStep = 0;
+const TOTAL_STEPS = 4;
+
+// ===== SELECTION =====
+function selectOpt(groupId, el, val) {
+  document.querySelectorAll(`#${groupId} .opt`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state[groupId] = val;
+  checkStep(currentStep);
+}
+
+function selectMulti(groupId, el, val, max) {
+  const selected = document.querySelectorAll(`#${groupId} .opt.selected`);
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    state[groupId] = state[groupId].filter(v => v !== val);
+  } else {
+    if (selected.length >= max) return;
+    el.classList.add('selected');
+    state[groupId].push(val);
+  }
+  checkStep(currentStep);
+}
+
+function checkStep(step) {
+  let enabled = false;
+  if (step === 1) enabled = state.q1a && state.q1b;
+  if (step === 2) enabled = state.q2a && state.q2b;
+  if (step === 3) enabled = !!state.q3;
+  if (step === 4) enabled = state.q4.length >= 1;
+  const btn = document.getElementById(`next${step}`);
+  if (btn) btn.disabled = !enabled;
+}
+
+// ===== NAVIGATION =====
+function startWizard() {
+  goToStep(1);
+  document.getElementById('progressWrap').style.display = 'flex';
+}
+
+function goNext(step) { goToStep(step + 1); }
+function goBack(step) { goToStep(step - 1); }
+
+function goToStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  if (n === 0) {
+    document.getElementById('step0').classList.add('active');
+    document.getElementById('progressWrap').style.display = 'none';
+  } else if (n === 'results') {
+    document.getElementById('stepResults').classList.add('active');
+    updateProgress(TOTAL_STEPS, TOTAL_STEPS);
+  } else {
+    document.getElementById(`step${n}`).classList.add('active');
+    updateProgress(n, TOTAL_STEPS);
+    currentStep = n;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(current, total) {
+  const pct = Math.round((current / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `שאלה ${current} מתוך ${total}`;
+}
+
+function restart() {
+  Object.keys(state).forEach(k => {
+    if (Array.isArray(state[k])) state[k] = [];
+    else state[k] = null;
+  });
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  goToStep(0);
+  document.getElementById('progressWrap').style.display = 'none';
+}
+
+// ===== RECOMMENDATION ENGINE =====
+function computeScores() {
+  let ani = 0, anachanu = 0, olam = 0;
+
+  const challengeMap = {
+    insecurity: { ani: 3, anachanu: 1, olam: 0 },
+    social:     { ani: 1, anachanu: 3, olam: 0 },
+    trauma:     { ani: 2, anachanu: 2, olam: 1 },
+    nature:     { ani: 0, anachanu: 1, olam: 3 },
+    motivation: { ani: 1, anachanu: 1, olam: 2 },
+    focus:      { ani: 2, anachanu: 0, olam: 2 }
+  };
+
+  const goalMap = {
+    self:        { ani: 3, anachanu: 0, olam: 0 },
+    belong:      { ani: 0, anachanu: 3, olam: 1 },
+    nature_goal: { ani: 0, anachanu: 1, olam: 3 },
+    tools:       { ani: 2, anachanu: 1, olam: 1 },
+    create:      { ani: 2, anachanu: 0, olam: 2 },
+    joy:         { ani: 1, anachanu: 2, olam: 1 }
+  };
+
+  if (state.q3 && challengeMap[state.q3]) {
+    ani += challengeMap[state.q3].ani;
+    anachanu += challengeMap[state.q3].anachanu;
+    olam += challengeMap[state.q3].olam;
+  }
+
+  state.q4.forEach(g => {
+    if (goalMap[g]) {
+      ani += goalMap[g].ani;
+      anachanu += goalMap[g].anachanu;
+      olam += goalMap[g].olam;
+    }
+  });
+
+  return { ani, anachanu, olam };
+}
+
+function getWorkshopCount() {
+  const dur = state.q1b;
+  if (dur === 'day') return 1;
+  if (dur === 'week') return 3;
+  if (dur === 'twoweeks') return 6;
+  return 9; // full
+}
+
+function selectWorkshops(scores, count) {
+  const challenge = state.q3;
+  const goals = state.q4;
+
+  // Score each workshop by relevance
+  const scored = [];
+  ['ani','anachanu','olam'].forEach(dim => {
+    WORKSHOPS[dim].forEach(ws => {
+      let score = scores[dim] * 1.5; // dimension weight
+      if (ws.forChallenges.includes(challenge)) score += 3;
+      goals.forEach(g => { if (ws.forGoals.includes(g)) score += 2; });
+      scored.push({ ...ws, score });
+    });
+  });
+
+  // Sort by score descending
+  scored.sort((a,b) => b.score - a.score);
+
+  if (count >= 9) return scored; // all
+
+  if (count === 1) return [scored[0]];
+
+  if (count <= 3) {
+    // One per dimension, prioritize top scorer
+    const dims = ['ani','anachanu','olam'];
+    const sorted_dims = dims.sort((a,b) => scores[b] - scores[a]);
+    const result = [];
+    sorted_dims.forEach(dim => {
+      if (result.length < count) {
+        const best = scored.find(w => w.dimension === dim && !result.includes(w));
+        if (best) result.push(best);
+      }
+    });
+    return result;
+  }
+
+  if (count === 6) {
+    // 2 per dimension, weighted by scores
+    const result = [];
+    const dims = ['ani','anachanu','olam'];
+    // Give 2 slots each
+    dims.forEach(dim => {
+      const dimWs = scored.filter(w => w.dimension === dim);
+      result.push(dimWs[0], dimWs[1]);
+    });
+    return result;
+  }
+
+  return scored;
+}
+
+function showResults() {
+  const scores = computeScores();
+  const count = getWorkshopCount();
+  const workshops = selectWorkshops(scores, count);
+
+  // Sort workshops by week for logical order
+  workshops.sort((a,b) => a.week - b.week || a.dimension.localeCompare(b.dimension));
+
+  renderResults(scores, workshops, count);
+  goToStep('results');
+}
+
+// ===== RENDER =====
+const LABEL_MAP = {
+  // Types
+  qiyatna: 'קייטנה עירונית', school: 'תכנית קיץ בבי"ס', community: 'פעילות קהילתית',
+  // Duration
+  day: 'יום עד 3 ימים', week: 'שבוע אחד', twoweeks: 'שבועיים', full: 'קיץ שלם',
+  // Age
+  young: 'גיל 5–7', mid: 'גיל 7–10', older: 'גיל 10–13', mixed: 'מגוון גילאים',
+  // Group size
+  small: 'עד 5 קבוצות', medium: '6–15 קבוצות', large: '16–30 קבוצות', xlarge: 'מעל 30',
+  // Challenges
+  insecurity: 'חוסר ביטחון עצמי', social: 'מתחים חברתיים', trauma: 'עייפות רגשית',
+  nature: 'ניתוק מטבע', motivation: 'חוסר מוטיבציה', focus: 'קשיי ריכוז',
+  // Goals
+  self: 'גילוי עצמי', belong: 'שייכות', nature_goal: 'חיבור לטבע',
+  tools: 'כלים רגשיים', create: 'יצירה', joy: 'שמחה ומשחק'
+};
+
+function renderResults(scores, workshops, count) {
+  // Title
+  const challenge = state.q3;
+  const titleMap = {
+    insecurity: 'תכנית לביטחון ולכוח הפנימי',
+    social: 'תכנית לחיבור ולשיתוף פעולה',
+    trauma: 'תכנית להחלמה ולרוח חדשה',
+    nature: 'תכנית לשקט ולחיבור לסביבה',
+    motivation: 'תכנית להתרגשות ולניצוץ',
+    focus: 'תכנית לנוכחות ולנשימה'
+  };
+  document.getElementById('resultsTitle').textContent = titleMap[challenge] || 'התכנית המושלמת עבורך';
+
+  const total = scores.ani + scores.anachanu + scores.olam || 1;
+  const pctAni = Math.round((scores.ani / total) * 100);
+  const pctAnachanu = Math.round((scores.anachanu / total) * 100);
+  const pctOlam = 100 - pctAni - pctAnachanu;
+
+  const subtitleMap = {
+    insecurity: 'בנינו לך תכנית שמתחילה מבפנים — מגילוי הכוח האישי, ומשם בונה חיבורים לאחרים ולעולם.',
+    social: 'בנינו לך תכנית שמתחילה ביחסים — בכלים לשיח, לאמון ולשיתוף פעולה אמיתי.',
+    trauma: 'בנינו לך תכנית שנותנת מרחב לנשום — לרגש, לרגוע, ולמצוא שמחה מחדש.',
+    nature: 'בנינו לך תכנית שמחזירה את הילדים לטבע — לגוף, לחושים, לשקט הגדול.',
+    motivation: 'בנינו לך תכנית שמצית ניצוצות — חוויות שגורמות לילדים לקום בבוקר בהתרגשות.',
+    focus: 'בנינו לך תכנית שמשיבה את הנוכחות — כלים, נשימה, ומרחב להיות "פה".'
+  };
+  document.getElementById('resultsSubtitle').textContent = subtitleMap[challenge] || '';
+
+  // Summary pills
+  const pills = [state.q1a, state.q1b, state.q2a, state.q2b, state.q3, ...state.q4]
+    .filter(Boolean)
+    .map(v => LABEL_MAP[v] || v);
+  document.getElementById('summaryPills').innerHTML = pills.map(p => `<span class="summary-pill">${p}</span>`).join('');
+
+  // Dimension bars
+  document.getElementById('dimBars').innerHTML = `
+    <div class="dim-row">
+      <div class="dim-name">🟠 חיבור לעצמי</div>
+      <div class="dim-track"><div class="dim-fill fill-ani" style="width:${pctAni}%">${pctAni > 20 ? pctAni+'%' : ''}</div></div>
+    </div>
+    <div class="dim-row">
+      <div class="dim-name">🔵 חיבור לאחר</div>
+      <div class="dim-track"><div class="dim-fill fill-anachanu" style="width:${pctAnachanu}%">${pctAnachanu > 20 ? pctAnachanu+'%' : ''}</div></div>
+    </div>
+    <div class="dim-row">
+      <div class="dim-name">🟢 חיבור לעולם</div>
+      <div class="dim-track"><div class="dim-fill fill-olam" style="width:${Math.max(pctOlam,8)}%">${pctOlam > 20 ? pctOlam+'%' : ''}</div></div>
+    </div>
+  `;
+
+  // Workshop cards
+  const dimClass = { ani: 'num-ani', anachanu: 'num-anachanu', olam: 'num-olam' };
+  const tagClass  = { ani: 'tag-ani', anachanu: 'tag-anachanu', olam: 'tag-olam' };
+  const dimLabel  = { ani: 'חיבור לעצמי', anachanu: 'חיבור לאחר', olam: 'חיבור לעולם' };
+
+  document.getElementById('workshopList').innerHTML = workshops.map((ws, i) => `
+    <div class="ws-card">
+      <div class="ws-num ${dimClass[ws.dimension]}">${i+1}</div>
+      <div class="ws-info">
+        <div class="ws-name">${ws.name}</div>
+        <div class="ws-desc">${ws.desc}</div>
+        <div class="tags">
+          <span class="tag ${tagClass[ws.dimension]}">${dimLabel[ws.dimension]}</span>
+          <span class="tag tag-week">שבוע ${ws.week} — ${ws.theme}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Package recommendation
+  const pkg = count >= 9 ? PACKAGES.full : PACKAGES.basic;
+  document.getElementById('packageBox').innerHTML = `
+    <div class="package-box">
+      <div class="pkg-stars">✦ ✧ ✦</div>
+      <div class="pkg-name">${pkg.name}</div>
+      <div class="pkg-sub">${pkg.sub}</div>
+      <div class="pkg-includes">
+        ${pkg.items.map(item => `<div class="pkg-item"><span class="pkg-item-check">✓</span>${item}</div>`).join('')}
+      </div>
+      <button class="btn-cta" onclick="openContact()">
+        אני רוצה לשמוע עוד על התכנית הזו ›
+      </button>
+      <div class="contact-line">📞 מיכאל סלע אברהם | 054-7671297 | maimsela@gmail.com</div>
+    </div>
+  `;
+}
+
+function openContact() {
+  const msg = encodeURIComponent(
+    `שלום מיכאל! עשיתי את כלי התכנון באתר ויצאה לי תכנית "${document.getElementById('resultsTitle').textContent}". רוצה לשמוע עוד פרטים 🙏`
+  );
+  window.open(`https://wa.me/972547671297?text=${msg}`, '_blank');
+}
+</script>
+
+</body>
+</html>
